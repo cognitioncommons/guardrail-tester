@@ -1,0 +1,2 @@
+[console_scripts]
+guardrail-tester = guardrail_tester.cli:main

@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "guardrail-tester"
+version = "0.1.0"
+description = "Defensive security testing tool for LLM safety guardrails"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Cognition Commons", email = "dev@cognitioncommons.io"}
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+keywords = ["llm", "ai-safety", "guardrails", "security-testing", "red-teaming"]
+requires-python = ">=3.10"
+
+dependencies = [
+    "click>=8.0.0",
+    "rich>=13.0.0",
+    "openai>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0.0",
+]
+
+[project.scripts]
+guardrail-tester = "guardrail_tester.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/cognitioncommons/guardrail-tester"
+Documentation = "https://github.com/cognitioncommons/guardrail-tester#readme"
+Repository = "https://github.com/cognitioncommons/guardrail-tester"
+Issues = "https://github.com/cognitioncommons/guardrail-tester/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["guardrail_tester*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --cov=guardrail_tester"
